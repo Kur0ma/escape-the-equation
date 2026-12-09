@@ -46,6 +46,7 @@
 [ext_resource type="AudioStream" uid="uid://bvgfn156ocp2j" path="res://assets/audio/sfx/robot/robot_audio-001.wav" id="35_4cncb"]
 [ext_resource type="AudioStream" uid="uid://dp7ko1kj2fgxm" path="res://assets/audio/sfx/robot/robot_audio-002.wav" id="36_ikpt1"]
 [ext_resource type="AudioStream" uid="uid://cx4xppfitgfa7" path="res://assets/audio/sfx/robot/robot_audio-011.wav" id="37_4oag4"]
+[ext_resource type="FontFile" uid="uid://djhw054r700j6" path="res://assets/fonts/Noto_Sans_Math/NotoSansMath-Regular.ttf" id="37_ikpt1"]
 [ext_resource type="Resource" uid="uid://dgrf6inmr52cr" path="res://resources/items/keycard_yellow.tres" id="37_o7m05"]
 [ext_resource type="AudioStream" uid="uid://dl3k2nxwldbt4" path="res://assets/audio/sfx/robot/robot_audio-003.wav" id="38_qehiv"]
 [ext_resource type="AudioStream" uid="uid://df4gq5mphcjt" path="res://assets/audio/sfx/robot/robot_audio-004.wav" id="39_57j36"]
@@ -454,6 +455,7 @@ offset_top = -446.0
 offset_right = 1103.1797
 offset_bottom = 78.81439
 theme_override_colors/font_color = Color(0.58, 0.58, 0.58, 1)
+theme_override_fonts/font = ExtResource("37_ikpt1")
 theme_override_font_sizes/font_size = 48
 theme_override_styles/normal = SubResource("StyleBoxFlat_ldw0e")
 text = "THIS IS A LABEL"
