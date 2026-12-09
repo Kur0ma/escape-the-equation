@@ -1,0 +1,612 @@
+[gd_scene format=3 uid="uid://v4jop52lp7cx"]
+
+[ext_resource type="Script" uid="uid://ctnv4k2a26wow" path="res://system/scenarios/scenario1/scenario1.gd" id="1_rpkkd"]
+[ext_resource type="Script" uid="uid://cf2kl760giqqj" path="res://system/base_classes/camera_movement.gd" id="2_0us8g"]
+[ext_resource type="AudioStream" uid="uid://n6b7dimegtor" path="res://assets/audio/sfx/camera_turn.wav" id="3_tr2yp"]
+[ext_resource type="Shader" uid="uid://dt36dtadlor0m" path="res://shaders/wall_shader.gdshader" id="4_0us8g"]
+[ext_resource type="Texture2D" uid="uid://bosmts76jp7se" path="res://assets/2d/level_1/background/background_wall_final_door.png" id="5_p060y"]
+[ext_resource type="PackedScene" uid="uid://bi6ce6qlktwna" path="res://system/scenarios/scenario1/minigames/door_management.tscn" id="7_52l6a"]
+[ext_resource type="Script" uid="uid://cvl1y4n7a3tl7" path="res://system/base_classes/zoom_rect.gd" id="7_l5f6x"]
+[ext_resource type="Texture2D" uid="uid://8h720k6pyb61" path="res://assets/2d/level_1/interactive_objects/final_door_closed.png" id="7_w50td"]
+[ext_resource type="Texture2D" uid="uid://jurghtboelcq" path="res://assets/2d/level_1/interactive_objects/keypad.png" id="8_3ylxs"]
+[ext_resource type="Texture2D" uid="uid://cv7tf54et72qc" path="res://assets/2d/level_1/interactive_objects/final_door_open.png" id="8_jcdju"]
+[ext_resource type="PackedScene" uid="uid://bdo6mhk65x6s7" path="res://system/scenarios/scenario1/minigames/pitagoras_keypad.tscn" id="8_t48d4"]
+[ext_resource type="PackedScene" uid="uid://bjx4p4sveod4f" path="res://system/scenarios/scenario1/minigames/pitagoras_projector.tscn" id="8_tr2yp"]
+[ext_resource type="Texture2D" uid="uid://bmn8lcslew6rf" path="res://assets/2d/level_1/interactive_objects/capsule.png" id="9_8rnox"]
+[ext_resource type="Texture2D" uid="uid://r4dtj0wdeaii" path="res://assets/2d/level_1/interactive_objects/door_manager_activated.png" id="9_t7p4u"]
+[ext_resource type="Texture2D" uid="uid://jvo8msgiw0xx" path="res://assets/2d/level_1/interactive_objects/capsule_with_projector.png" id="10_0kvpo"]
+[ext_resource type="Texture2D" uid="uid://g4i1vnyh02ra" path="res://assets/2d/level_1/interactive_objects/door_manager.png" id="10_g4p2x"]
+[ext_resource type="Texture2D" uid="uid://u8k4ah0avn3l" path="res://assets/2d/level_1/interactive_objects/capusle_open.png" id="11_tipng"]
+[ext_resource type="Shader" uid="uid://4b7gk42lbeoy" path="res://shaders/hologram_beam.gdshader" id="12_ldk6f"]
+[ext_resource type="Texture2D" uid="uid://cyl1p7wpatlyo" path="res://assets/2d/level_1/background/background_pitagoras_wall.png" id="12_p060y"]
+[ext_resource type="Shader" uid="uid://dpbrxb38los4r" path="res://shaders/hologram.gdshader" id="13_j8ayf"]
+[ext_resource type="Texture2D" uid="uid://bejnaq7axdd1x" path="res://assets/2d/level_1/interactive_objects/pitagoras_head_closed.png" id="14_v3rr1"]
+[ext_resource type="Texture2D" uid="uid://b6hj4h22xifap" path="res://assets/2d/level_1/interactive_objects/pitagoras_head.png" id="15_8qdsw"]
+[ext_resource type="AudioStream" uid="uid://dhsx84o71unt6" path="res://assets/audio/sfx/pitagoras_open_eyes.wav" id="17_dwkn0"]
+[ext_resource type="Script" uid="uid://cff1j0ld3qeu8" path="res://system/scenarios/scenario1/pitagoras_head.gd" id="18_0us8g"]
+[ext_resource type="Shader" uid="uid://brl1y4ut582b7" path="res://shaders/overlap_shader.gdshader" id="21_w5avt"]
+[ext_resource type="Texture2D" uid="uid://b0788w2hds41r" path="res://assets/2d/noise_effect.png" id="22_vr7x5"]
+[ext_resource type="PackedScene" uid="uid://cbqt8kduuwbbu" path="res://system/scenarios/scenario1/minigames/table.tscn" id="23_0us8g"]
+[ext_resource type="PackedScene" uid="uid://bi3jpbscov8a6" path="res://system/menus/inventory.tscn" id="23_lddfa"]
+[ext_resource type="PackedScene" uid="uid://ck7v0ct83k75g" path="res://system/scenarios/scenario1/minigames/vault_minigame.tscn" id="24_bkct2"]
+[ext_resource type="Texture2D" uid="uid://bklikdjo8e0l3" path="res://assets/2d/level_1/interactive_objects/hidden_message.png" id="25_e1wo2"]
+[ext_resource type="Resource" uid="uid://defquvyd0f2nh" path="res://resources/items/projector_lens.tres" id="25_fdduw"]
+[ext_resource type="Texture2D" uid="uid://cflriqpmlnewj" path="res://assets/2d/level_1/interactive_objects/blue_vector.png" id="25_xcqjy"]
+[ext_resource type="Script" uid="uid://oqiy0117yoio" path="res://system/base_classes/interactable.gd" id="26_r4xie"]
+[ext_resource type="Resource" uid="uid://cpbmugojsrgt0" path="res://resources/items/keycard_blue.tres" id="26_rptsm"]
+[ext_resource type="Script" uid="uid://dni00w5x337ey" path="res://resources/items/item.gd" id="27_0us8g"]
+[ext_resource type="Texture2D" uid="uid://r73swa7230p5" path="res://assets/2d/level_1/interactive_objects/closed_vault.png" id="28_55dsw"]
+[ext_resource type="Texture2D" uid="uid://d0gpn21n8puat" path="res://assets/2d/level_1/background/background_wall_table.png" id="28_xcqjy"]
+[ext_resource type="Texture2D" uid="uid://cisnrl10psbsw" path="res://assets/2d/level_1/interactive_objects/open_vault.png" id="29_o7m05"]
+[ext_resource type="Texture2D" uid="uid://d15jynh0f4ddv" path="res://assets/2d/level_1/background/background_wall4.png" id="30_7pjlp"]
+[ext_resource type="Resource" uid="uid://sbyhhkx1a0vv" path="res://resources/items/keycard_green.tres" id="31_5bahu"]
+[ext_resource type="FontFile" uid="uid://c6qchcwntuu1g" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="34_6f3k8"]
+[ext_resource type="PackedScene" uid="uid://s46xk8banmnb" path="res://system/menus/tutorial.tscn" id="34_e1wo2"]
+[ext_resource type="Texture2D" uid="uid://csdrd3cq8owd0" path="res://assets/2d/level_1/interactive_objects/robot.png" id="34_p060y"]
+[ext_resource type="AudioStream" uid="uid://bvgfn156ocp2j" path="res://assets/audio/sfx/robot/robot_audio-001.wav" id="35_4cncb"]
+[ext_resource type="AudioStream" uid="uid://dp7ko1kj2fgxm" path="res://assets/audio/sfx/robot/robot_audio-002.wav" id="36_ikpt1"]
+[ext_resource type="AudioStream" uid="uid://cx4xppfitgfa7" path="res://assets/audio/sfx/robot/robot_audio-011.wav" id="37_4oag4"]
+[ext_resource type="Resource" uid="uid://dgrf6inmr52cr" path="res://resources/items/keycard_yellow.tres" id="37_o7m05"]
+[ext_resource type="AudioStream" uid="uid://dl3k2nxwldbt4" path="res://assets/audio/sfx/robot/robot_audio-003.wav" id="38_qehiv"]
+[ext_resource type="AudioStream" uid="uid://df4gq5mphcjt" path="res://assets/audio/sfx/robot/robot_audio-004.wav" id="39_57j36"]
+[ext_resource type="AudioStream" uid="uid://d01762rf2j04c" path="res://assets/audio/sfx/robot/robot_audio-005.wav" id="40_ff7mb"]
+[ext_resource type="AudioStream" uid="uid://cr6ctxknse7y4" path="res://assets/audio/sfx/robot/robot_audio-006.wav" id="41_5gfvl"]
+[ext_resource type="AudioStream" uid="uid://cgljkkitte4xa" path="res://assets/audio/sfx/robot/robot_audio-007.wav" id="42_mmgag"]
+[ext_resource type="AudioStream" uid="uid://dfjys83ejj5ve" path="res://assets/audio/sfx/robot/robot_audio-008.wav" id="43_74tao"]
+[ext_resource type="AudioStream" uid="uid://cxmhbkcen6scf" path="res://assets/audio/sfx/robot/robot_audio-009.wav" id="44_04amf"]
+[ext_resource type="AudioStream" uid="uid://cyvml07havey3" path="res://assets/audio/sfx/robot/robot_audio-010.wav" id="45_k4fjy"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2y5p4"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("3_tr2yp")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mm8aj"]
+shader = ExtResource("4_0us8g")
+shader_parameter/angle = 0.0
+
+[sub_resource type="Gradient" id="Gradient_dnkej"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2g3o2"]
+gradient = SubResource("Gradient_dnkej")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.528529, 0.5350895)
+fill_to = Vector2(0.9029447, 0.23899907)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h5spf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_55dsw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_o7m05")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6f3k8"]
+random_pitch = 1.0594631
+streams_count = 11
+stream_0/stream = ExtResource("35_4cncb")
+stream_1/stream = ExtResource("36_ikpt1")
+stream_2/stream = ExtResource("38_qehiv")
+stream_3/stream = ExtResource("39_57j36")
+stream_4/stream = ExtResource("40_ff7mb")
+stream_5/stream = ExtResource("41_5gfvl")
+stream_6/stream = ExtResource("42_mmgag")
+stream_7/stream = ExtResource("43_74tao")
+stream_8/stream = ExtResource("44_04amf")
+stream_9/stream = ExtResource("45_k4fjy")
+stream_10/stream = ExtResource("37_4oag4")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dg51v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_8rnox")
+}],
+"loop": 0,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_0kvpo")
+}],
+"loop": 1,
+"name": &"closed_projector",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_tipng")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wloe5"]
+gradient = SubResource("Gradient_dnkej")
+fill = 1
+fill_from = Vector2(0.528529, 0.5350895)
+fill_to = Vector2(0.9029447, 0.23899907)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2g3o2"]
+shader = ExtResource("12_ldk6f")
+shader_parameter/beam_color = Color(0.35, 0.9, 1, 1)
+shader_parameter/beam_length = 1000.0
+shader_parameter/flow_speed = 2.0
+shader_parameter/beam_intensity = 0.6
+shader_parameter/streak_density = 48.872
+shader_parameter/flicker_amount = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hhmec"]
+shader = ExtResource("13_j8ayf")
+shader_parameter/holo_color = Color(0.19, 0.97300005, 1, 0.81960785)
+shader_parameter/text_darkness = 1.0
+shader_parameter/scanline_speed = 1.496
+shader_parameter/scanline_count = 82.768
+shader_parameter/scanline_strength = 0.028
+shader_parameter/flicker_speed = 8.0
+shader_parameter/flicker_amount = 0.08
+shader_parameter/blur_scale = 1.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ldw0e"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 32
+border_width_top = 32
+border_width_right = 32
+border_width_bottom = 32
+border_color = Color(0.8, 0.8, 0.8, 0.5294118)
+border_blend = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2g3o2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_v3rr1")
+}],
+"loop": 0,
+"name": &"closed_eyes",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_8qdsw")
+}],
+"loop": 1,
+"name": &"open_eyes",
+"speed": 5.0
+}]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rmnd1"]
+gradient = SubResource("Gradient_dnkej")
+fill = 1
+fill_from = Vector2(0.528529, 0.5350895)
+fill_to = Vector2(0.9029447, 0.23899907)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7nyle"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("17_dwkn0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iav0o"]
+shader = ExtResource("4_0us8g")
+shader_parameter/angle = 0.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2y5p4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_w50td")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_jcdju")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ey38e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_t7p4u")
+}],
+"loop": 1,
+"name": &"activated",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_g4p2x")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dga24"]
+shader = ExtResource("21_w5avt")
+
+[node name="Scenario1" type="Node2D" unique_id=2117693782 node_paths=PackedStringArray("camera_2d")]
+script = ExtResource("1_rpkkd")
+camera_2d = NodePath("Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=604002946 node_paths=PackedStringArray("walls") groups=["Camera"]]
+unique_name_in_owner = true
+position = Vector2(115, -49)
+zoom = Vector2(1.66, 1.66)
+script = ExtResource("2_0us8g")
+walls = [NodePath("../Walls/Background01"), NodePath("../Walls/Background02"), NodePath("../Walls/Background03"), NodePath("../Walls/Background04")]
+wall_shader = ExtResource("4_0us8g")
+
+[node name="Audio" type="AudioStreamPlayer" parent="Camera2D" unique_id=1400446251]
+stream = SubResource("AudioStreamRandomizer_2y5p4")
+volume_db = -12.0
+bus = &"SoundFx"
+
+[node name="Walls" type="Node2D" parent="." unique_id=757463261]
+
+[node name="Background01" type="Sprite2D" parent="Walls" unique_id=586085531]
+material = SubResource("ShaderMaterial_mm8aj")
+texture = ExtResource("30_7pjlp")
+
+[node name="WallLight" type="PointLight2D" parent="Walls/Background01" unique_id=1072427072]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(477, 171)
+scale = Vector2(1.325, 1.1439056)
+enabled = false
+color = Color(1, 1, 1, 0.34117648)
+energy = 4.0
+texture = SubResource("GradientTexture2D_2g3o2")
+texture_scale = 0.7
+
+[node name="WallLight2" type="PointLight2D" parent="Walls/Background01" unique_id=895548750]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(267, 194)
+scale = Vector2(1.325, 1.1439056)
+enabled = false
+color = Color(1, 1, 1, 0.34117648)
+energy = 4.0
+texture = SubResource("GradientTexture2D_2g3o2")
+texture_scale = 0.7
+
+[node name="Background02" type="Sprite2D" parent="Walls" unique_id=795510675]
+material = SubResource("ShaderMaterial_mm8aj")
+position = Vector2(-3.8146973e-05, 1.4066696e-05)
+texture = ExtResource("28_xcqjy")
+
+[node name="TableZoom" type="TextureButton" parent="Walls/Background02" unique_id=2060319040]
+offset_left = 90.444244
+offset_top = 58.32998
+offset_right = 907.0
+offset_bottom = 487.0
+focus_mode = 0
+mouse_filter = 1
+stretch_mode = 0
+script = ExtResource("7_l5f6x")
+scene = ExtResource("23_0us8g")
+metadata/_custom_type_script = "uid://cvl1y4n7a3tl7"
+
+[node name="VaultZoom" type="TextureButton" parent="Walls/Background02" unique_id=294090]
+offset_left = -442.99994
+offset_top = -194.00002
+offset_right = -11.281311
+offset_bottom = 74.1552
+focus_mode = 0
+mouse_filter = 1
+stretch_mode = 0
+script = ExtResource("7_l5f6x")
+scene = ExtResource("24_bkct2")
+metadata/_custom_type_script = "uid://cvl1y4n7a3tl7"
+
+[node name="VaultSprite" type="AnimatedSprite2D" parent="Walls/Background02" unique_id=439405967]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(-222.03906, -69.244774)
+sprite_frames = SubResource("SpriteFrames_h5spf")
+
+[node name="RobotInteract" type="TextureButton" parent="Walls/Background02" unique_id=1313794588]
+offset_left = -328.99997
+offset_top = 193.99998
+offset_right = -89.00003
+offset_bottom = 436.0
+script = ExtResource("26_r4xie")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+metadata/_edit_use_anchors_ = true
+
+[node name="Robot" type="Sprite2D" parent="Walls/Background02" unique_id=1057008922 groups=["near"]]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(-207.99994, 306)
+texture = ExtResource("34_p060y")
+
+[node name="RobotLabel" type="RichTextLabel" parent="Walls/Background02" unique_id=2101598116]
+unique_name_in_owner = true
+use_parent_material = true
+offset_left = -923.99994
+offset_top = -115.000015
+offset_right = -345.99994
+offset_bottom = 455.0
+mouse_filter = 2
+theme_override_constants/outline_size = 16
+theme_override_fonts/normal_font = ExtResource("34_6f3k8")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[color=red]POSITIVE Y-AXIS[/color]
+[color=blue]QUADRANT IV[/color]
+[color=blue]QUADRANT II[/color]
+[color=red]NEGATIVE Y-AXIS[/color]
+[color=blue]QUADRANT I[/color]
+[color=blue]QUADRANT III[/color]
+[color=red]POSITIVE Y-AXIS[/color]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="AudioRobot" type="AudioStreamPlayer" parent="Walls/Background02" unique_id=1017566890]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_6f3k8")
+bus = &"Robot"
+
+[node name="Background03" type="Sprite2D" parent="Walls" unique_id=1667202038]
+material = SubResource("ShaderMaterial_mm8aj")
+texture = ExtResource("12_p060y")
+
+[node name="ZoomProjectorRect" type="TextureButton" parent="Walls/Background03" unique_id=2145242601]
+z_as_relative = false
+offset_left = -489.0
+offset_top = -306.0
+offset_right = -227.0
+offset_bottom = -63.0
+script = ExtResource("7_l5f6x")
+scene = ExtResource("8_tr2yp")
+metadata/_custom_type_script = "uid://cvl1y4n7a3tl7"
+
+[node name="ZoomKeypadRect" type="TextureButton" parent="Walls/Background03" unique_id=1363660365]
+z_as_relative = false
+offset_left = -244.0
+offset_top = 94.0
+offset_right = -100.0
+offset_bottom = 294.0
+script = ExtResource("7_l5f6x")
+scene = ExtResource("8_t48d4")
+metadata/_custom_type_script = "uid://cvl1y4n7a3tl7"
+
+[node name="Keypad" type="Sprite2D" parent="Walls/Background03" unique_id=720417592]
+use_parent_material = true
+position = Vector2(-213.82031, 170.18561)
+scale = Vector2(1.0077778, 1.0077777)
+texture = ExtResource("8_3ylxs")
+
+[node name="BlueVector" type="Sprite2D" parent="Walls/Background03" unique_id=197327244]
+position = Vector2(366.5, -195)
+texture = ExtResource("25_xcqjy")
+
+[node name="HiddenMessage" type="TextureButton" parent="Walls/Background03" unique_id=866500015]
+unique_name_in_owner = true
+offset_left = 248.5
+offset_top = -288.0
+offset_right = 487.5
+offset_bottom = -96.0
+texture_normal = ExtResource("25_e1wo2")
+texture_pressed = ExtResource("25_e1wo2")
+texture_hover = ExtResource("25_e1wo2")
+texture_disabled = ExtResource("25_e1wo2")
+script = ExtResource("26_r4xie")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+
+[node name="Capsule" type="AnimatedSprite2D" parent="Walls/Background03" unique_id=1290184892 groups=["near"]]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(-409.99997, 120.99999)
+sprite_frames = SubResource("SpriteFrames_dg51v")
+animation = &"closed_projector"
+autoplay = "closed"
+
+[node name="ProjectorLight" type="PointLight2D" parent="Walls/Background03/Capsule" unique_id=1300347288]
+unique_name_in_owner = true
+position = Vector2(-682, -1410)
+scale = Vector2(0.9107142, 0.9115498)
+color = Color(0.26, 0.9383332, 1, 1)
+energy = 0.0
+range_z_min = -1015
+texture = SubResource("GradientTexture2D_wloe5")
+texture_scale = 1.75
+
+[node name="ProjectorBeam" type="Polygon2D" parent="Walls/Background03/Capsule" unique_id=894689858]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_2g3o2")
+position = Vector2(96.17966, -306.8144)
+polygon = PackedVector2Array(-10, -6, 241.82031, 386.8144, 1002.8203, 387.8144, 999.8203, -145.18561, 247.82031, -143.18561)
+
+[node name="ProjectorLabel" type="Label" parent="Walls/Background03/Capsule" unique_id=258944420]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_hhmec")
+offset_left = 339.17966
+offset_top = -446.0
+offset_right = 1103.1797
+offset_bottom = 78.81439
+theme_override_colors/font_color = Color(0.58, 0.58, 0.58, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ldw0e")
+text = "THIS IS A LABEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PitagorasHead" type="AnimatedSprite2D" parent="Walls/Background03" unique_id=994134183 groups=["near"]]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.54901963)
+light_mask = 3
+position = Vector2(-470.0599, 80.838326)
+sprite_frames = SubResource("SpriteFrames_2g3o2")
+animation = &"open_eyes"
+autoplay = "closed_eyes"
+script = ExtResource("18_0us8g")
+
+[node name="GuiInput" type="TextureRect" parent="Walls/Background03/PitagorasHead" unique_id=591351390]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -254.5599
+offset_top = -287.16168
+offset_right = -4.440094
+offset_bottom = -14.838318
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="EyesLight1" type="PointLight2D" parent="Walls/Background03/PitagorasHead" unique_id=1084957339]
+position = Vector2(-12.940094, -40.838318)
+scale = Vector2(1.325, 1.1439056)
+energy = 0.0
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_rmnd1")
+
+[node name="EyesLight2" type="PointLight2D" parent="Walls/Background03/PitagorasHead" unique_id=1067987503]
+position = Vector2(35.059906, -57.838326)
+scale = Vector2(1.325, 1.1439056)
+energy = 0.0
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_rmnd1")
+
+[node name="AudioPitagoras" type="AudioStreamPlayer" parent="Walls/Background03/PitagorasHead" unique_id=813064507]
+stream = SubResource("AudioStreamRandomizer_7nyle")
+
+[node name="Background04" type="Sprite2D" parent="Walls" unique_id=1109182257]
+material = SubResource("ShaderMaterial_iav0o")
+texture = ExtResource("5_p060y")
+
+[node name="ZoomDoorManager" type="TextureButton" parent="Walls/Background04" unique_id=1854799640]
+custom_minimum_size = Vector2(10.585, 0)
+offset_left = 685.0
+offset_top = -54.0
+offset_right = 827.0
+offset_bottom = 243.0
+script = ExtResource("7_l5f6x")
+scene = ExtResource("7_52l6a")
+metadata/_custom_type_script = "uid://cvl1y4n7a3tl7"
+
+[node name="Door" type="AnimatedSprite2D" parent="Walls/Background04" unique_id=1739640928]
+unique_name_in_owner = true
+use_parent_material = true
+position = Vector2(436, 58)
+sprite_frames = SubResource("SpriteFrames_2y5p4")
+
+[node name="DoorMarker" type="Marker2D" parent="Walls/Background04/Door" unique_id=982572889]
+unique_name_in_owner = true
+position = Vector2(-19, -26)
+
+[node name="DoorManager" type="AnimatedSprite2D" parent="Walls/Background04" unique_id=862731963]
+use_parent_material = true
+position = Vector2(744, 66)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_ey38e")
+
+[node name="BlueManager" type="ColorRect" parent="Walls/Background04" unique_id=1993082314]
+unique_name_in_owner = true
+visible = false
+use_parent_material = true
+offset_left = 724.0
+offset_top = 74.0
+offset_right = 786.0
+offset_bottom = 99.0
+mouse_filter = 2
+color = Color(0, 0, 1, 1)
+
+[node name="GreenManager" type="ColorRect" parent="Walls/Background04" unique_id=216287285]
+unique_name_in_owner = true
+visible = false
+use_parent_material = true
+offset_left = 724.0
+offset_top = 106.0
+offset_right = 786.0
+offset_bottom = 131.0
+mouse_filter = 2
+color = Color(0, 0.82040936, 0, 1)
+
+[node name="YellowManager" type="ColorRect" parent="Walls/Background04" unique_id=572943797]
+unique_name_in_owner = true
+visible = false
+use_parent_material = true
+offset_left = 724.0
+offset_top = 137.0
+offset_right = 786.0
+offset_bottom = 162.0
+mouse_filter = 2
+color = Color(0.8729805, 0.8792635, 0, 1)
+
+[node name="DoorInteract" type="TextureButton" parent="Walls/Background04" unique_id=814083432]
+offset_left = 150.0
+offset_top = -255.0
+offset_right = 658.0
+offset_bottom = 398.0
+script = ExtResource("26_r4xie")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1265525243]
+layer = 20
+
+[node name="Tutorial" parent="CanvasLayer" unique_id=282150226 instance=ExtResource("34_e1wo2")]
+
+[node name="NoiseRect" type="TextureRect" parent="CanvasLayer" unique_id=1905543505]
+material = SubResource("ShaderMaterial_dga24")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("22_vr7x5")
+expand_mode = 1
+
+[node name="InventoryLayer" type="CanvasLayer" parent="." unique_id=996882014]
+layer = 9
+
+[node name="Inventory" parent="InventoryLayer" unique_id=261882554 instance=ExtResource("23_lddfa")]
+unique_name_in_owner = true
+item_database = Array[ExtResource("27_0us8g")]([ExtResource("25_fdduw"), ExtResource("26_rptsm"), ExtResource("31_5bahu"), ExtResource("37_o7m05")])
+
+[node name="ZoomLayer" type="CanvasLayer" parent="." unique_id=1359017397]
+unique_name_in_owner = true
+layer = 2
+
+[connection signal="finished_animation" from="." to="Camera2D" method="_on_scenario_1_finished_animation"]
+[connection signal="finished_animation" from="." to="CanvasLayer/Tutorial" method="_on_scenario_1_finished_animation"]
+[connection signal="zoom_in" from="." to="CanvasLayer/Tutorial" method="finish_tutorial"]
+[connection signal="swiped" from="Camera2D" to="CanvasLayer/Tutorial" method="next_tutorial"]
+[connection signal="interacted" from="Walls/Background02/RobotInteract" to="." method="_on_robot_interact_interacted"]
+[connection signal="gui_input" from="Walls/Background03/ZoomProjectorRect" to="Walls/Background03/ZoomProjectorRect" method="_on_gui_input"]
+[connection signal="gui_input" from="Walls/Background03/ZoomKeypadRect" to="Walls/Background03/ZoomKeypadRect" method="_on_gui_input"]
+[connection signal="interacted" from="Walls/Background03/HiddenMessage" to="." method="_on_hidden_message_interacted"]
+[connection signal="glowing" from="Walls/Background03/PitagorasHead" to="." method="_on_pitagoras_head_glowing"]
+[connection signal="gui_input" from="Walls/Background03/PitagorasHead/GuiInput" to="Walls/Background03/PitagorasHead" method="_on_gui_input"]
+[connection signal="interacted" from="Walls/Background04/DoorInteract" to="." method="_on_door_interact_interacted"]

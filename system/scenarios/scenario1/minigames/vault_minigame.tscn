@@ -1,0 +1,497 @@
+[gd_scene format=3 uid="uid://ck7v0ct83k75g"]
+
+[ext_resource type="Script" uid="uid://0sielw0vodp3" path="res://system/scenarios/scenario1/minigames/vault_minigame.gd" id="1_fyfmd"]
+[ext_resource type="Texture2D" uid="uid://dax0km3d3o171" path="res://assets/2d/level_1/background/zoom/closed_vault_zoom.png" id="2_dl8am"]
+[ext_resource type="Texture2D" uid="uid://dp5vyqg26x471" path="res://assets/2d/level_1/background/zoom/open_vault_no_items_zoom.png" id="3_5pjvb"]
+[ext_resource type="Shader" uid="uid://cax2ifu8cfxp3" path="res://shaders/vault_shader.gdshader" id="4_3ygiu"]
+[ext_resource type="Texture2D" uid="uid://b6us1eo0y1tql" path="res://assets/ui/vault_vector_point.png" id="4_7568w"]
+[ext_resource type="Shader" uid="uid://w0eos65bn3gw" path="res://shaders/vault_line.gdshader" id="5_v51ra"]
+[ext_resource type="Texture2D" uid="uid://c214m2xdyp5ya" path="res://assets/2d/level_1/interactive_objects/projector_lens_vault.png" id="6_7568w"]
+[ext_resource type="Script" uid="uid://oqiy0117yoio" path="res://system/base_classes/interactable.gd" id="6_dl8am"]
+[ext_resource type="Texture2D" uid="uid://c3a022ux67ddw" path="res://assets/2d/level_1/interactive_objects/green_keycard_vault.png" id="7_tfooe"]
+[ext_resource type="AudioStream" uid="uid://by71vfl1upau4" path="res://assets/audio/sfx/vault_connect.wav" id="9_5pjvb"]
+[ext_resource type="AudioStream" uid="uid://nwqqylvlio25" path="res://assets/audio/sfx/vault_error.wav" id="10_3ygiu"]
+[ext_resource type="AudioStream" uid="uid://efxa60ng6w7n" path="res://assets/audio/sfx/vault_open.mp3" id="11_v51ra"]
+[ext_resource type="PackedScene" uid="uid://cxxe4ddy122m7" path="res://system/components/return_button.tscn" id="13_tfooe"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vnvk3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dl8am")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_5pjvb")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sfpbd"]
+shader = ExtResource("4_3ygiu")
+shader_parameter/grid_cells = Vector2(8, 10)
+shader_parameter/sub_divisions = 1.0
+shader_parameter/subgrid_color = Color(0, 0.8499613, 1, 1)
+shader_parameter/screen_bg_tint = Color(0.03, 0.11, 0.14, 1)
+shader_parameter/screen_ink_tint = Color(0.15170373, 0.89979166, 1, 1)
+shader_parameter/pixel_grid_strength = 0.250000011875
+shader_parameter/scanline_strength = 0.2
+shader_parameter/bezel_shadow = 0.65
+shader_parameter/glass_glare = 0.08
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dtq4e"]
+shader = ExtResource("5_v51ra")
+shader_parameter/base_color = Color(0, 0.85, 1, 1)
+shader_parameter/core_color = Color(0.8, 1, 1, 1)
+shader_parameter/pulse_speed = 6.0
+shader_parameter/pulse_frequency = 0.08
+shader_parameter/core_thickness = 2.5
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_pcbcg"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dl8am"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("9_5pjvb")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3ygiu"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("10_3ygiu")
+
+[node name="VaultZoom" type="Control" unique_id=1496540027]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fyfmd")
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=741154089]
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_vnvk3")
+autoplay = "default"
+
+[node name="Points" type="Node2D" parent="sprite" unique_id=383289883]
+unique_name_in_owner = true
+position = Vector2(-960, -540)
+
+[node name="Point" type="Marker2D" parent="sprite/Points" unique_id=2072994335]
+unique_name_in_owner = true
+position = Vector2(923, 169)
+
+[node name="Press" type="Button" parent="sprite/Points/Point" unique_id=218565930]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point2" type="Marker2D" parent="sprite/Points" unique_id=230223443]
+unique_name_in_owner = true
+position = Vector2(1216, 736)
+
+[node name="Press" type="Button" parent="sprite/Points/Point2" unique_id=721865958]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point3" type="Marker2D" parent="sprite/Points" unique_id=161242399]
+unique_name_in_owner = true
+position = Vector2(638, 357)
+
+[node name="Press" type="Button" parent="sprite/Points/Point3" unique_id=220121461]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point4" type="Marker2D" parent="sprite/Points" unique_id=761710918]
+unique_name_in_owner = true
+position = Vector2(925, 925)
+
+[node name="Press" type="Button" parent="sprite/Points/Point4" unique_id=964655123]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point5" type="Marker2D" parent="sprite/Points" unique_id=499055461]
+unique_name_in_owner = true
+position = Vector2(1215, 357)
+
+[node name="Press" type="Button" parent="sprite/Points/Point5" unique_id=515849134]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point6" type="Marker2D" parent="sprite/Points" unique_id=1806838618]
+unique_name_in_owner = true
+position = Vector2(638, 736)
+
+[node name="Press" type="Button" parent="sprite/Points/Point6" unique_id=641990901]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point7" type="Marker2D" parent="sprite/Points" unique_id=1606067162]
+unique_name_in_owner = true
+position = Vector2(829, 641)
+
+[node name="Press" type="Button" parent="sprite/Points/Point7" unique_id=763003045]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point8" type="Marker2D" parent="sprite/Points" unique_id=1733388618]
+unique_name_in_owner = true
+position = Vector2(1022, 641)
+
+[node name="Press" type="Button" parent="sprite/Points/Point8" unique_id=117111200]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point9" type="Marker2D" parent="sprite/Points" unique_id=1441631891]
+unique_name_in_owner = true
+position = Vector2(829, 452)
+
+[node name="Press" type="Button" parent="sprite/Points/Point9" unique_id=1175765418]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point10" type="Marker2D" parent="sprite/Points" unique_id=1197832925]
+unique_name_in_owner = true
+position = Vector2(1022, 452)
+
+[node name="Press" type="Button" parent="sprite/Points/Point10" unique_id=1436028895]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point11" type="Marker2D" parent="sprite/Points" unique_id=1415466502]
+unique_name_in_owner = true
+position = Vector2(829, 452)
+
+[node name="Press" type="Button" parent="sprite/Points/Point11" unique_id=985359015]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point12" type="Marker2D" parent="sprite/Points" unique_id=1346391595]
+unique_name_in_owner = true
+position = Vector2(1022, 452)
+
+[node name="Press" type="Button" parent="sprite/Points/Point12" unique_id=276005585]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point13" type="Marker2D" parent="sprite/Points" unique_id=326170156]
+unique_name_in_owner = true
+position = Vector2(922, 359)
+
+[node name="Press" type="Button" parent="sprite/Points/Point13" unique_id=92413815]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point14" type="Marker2D" parent="sprite/Points" unique_id=2051371876]
+unique_name_in_owner = true
+position = Vector2(922, 737)
+
+[node name="Press" type="Button" parent="sprite/Points/Point14" unique_id=2096417331]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point15" type="Marker2D" parent="sprite/Points" unique_id=1549593678]
+unique_name_in_owner = true
+position = Vector2(922, 541)
+
+[node name="Press" type="Button" parent="sprite/Points/Point15" unique_id=2139294769]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point16" type="Marker2D" parent="sprite/Points" unique_id=1576087769]
+unique_name_in_owner = true
+position = Vector2(1120, 264)
+
+[node name="Press" type="Button" parent="sprite/Points/Point16" unique_id=1194974177]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point17" type="Marker2D" parent="sprite/Points" unique_id=814675241]
+unique_name_in_owner = true
+position = Vector2(735, 264)
+
+[node name="Press" type="Button" parent="sprite/Points/Point17" unique_id=2074019628]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point18" type="Marker2D" parent="sprite/Points" unique_id=1877213915]
+unique_name_in_owner = true
+position = Vector2(735, 831)
+
+[node name="Press" type="Button" parent="sprite/Points/Point18" unique_id=498712235]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point19" type="Marker2D" parent="sprite/Points" unique_id=1815806136]
+unique_name_in_owner = true
+position = Vector2(1119, 831)
+
+[node name="Press" type="Button" parent="sprite/Points/Point19" unique_id=1843394317]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point20" type="Marker2D" parent="sprite/Points" unique_id=1477933494]
+unique_name_in_owner = true
+position = Vector2(1213, 541)
+
+[node name="Press" type="Button" parent="sprite/Points/Point20" unique_id=1858673342]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point21" type="Marker2D" parent="sprite/Points" unique_id=1263569623]
+unique_name_in_owner = true
+position = Vector2(636, 541)
+
+[node name="Press" type="Button" parent="sprite/Points/Point21" unique_id=203609965]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point22" type="Marker2D" parent="sprite/Points" unique_id=1256239709]
+unique_name_in_owner = true
+position = Vector2(734, 541)
+
+[node name="Press" type="Button" parent="sprite/Points/Point22" unique_id=471925607]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="Point23" type="Marker2D" parent="sprite/Points" unique_id=644330849]
+unique_name_in_owner = true
+position = Vector2(1122, 541)
+
+[node name="Press" type="Button" parent="sprite/Points/Point23" unique_id=2050387229]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_7568w")
+flat = true
+icon_alignment = 1
+
+[node name="screen" type="ColorRect" parent="sprite" unique_id=361866096]
+material = SubResource("ShaderMaterial_sfpbd")
+offset_left = -418.0
+offset_top = -467.0
+offset_right = 351.0
+offset_bottom = 480.0
+mouse_filter = 2
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1557010915]
+material = SubResource("ShaderMaterial_dtq4e")
+texture = SubResource("PlaceholderTexture2D_pcbcg")
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="LensRect" type="TextureButton" parent="." unique_id=1937895002]
+visible = false
+layout_mode = 0
+offset_left = 150.0
+offset_top = 842.0
+offset_right = 444.0
+offset_bottom = 1124.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("6_dl8am")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+
+[node name="Sprite2D" type="Sprite2D" parent="LensRect" unique_id=1031494419]
+position = Vector2(144, 138)
+scale = Vector2(4.2, 4.2)
+texture = ExtResource("6_7568w")
+
+[node name="CardRect" type="TextureButton" parent="." unique_id=68832040]
+visible = false
+layout_mode = 0
+offset_left = 809.0
+offset_top = 369.0
+offset_right = 1103.0
+offset_bottom = 651.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("6_dl8am")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+
+[node name="Sprite2D" type="Sprite2D" parent="CardRect" unique_id=784432527]
+position = Vector2(144, 138)
+scale = Vector2(4.2, 4.2)
+texture = ExtResource("7_tfooe")
+
+[node name="AudioPointConnect" type="AudioStreamPlayer" parent="." unique_id=96741455]
+stream = SubResource("AudioStreamRandomizer_dl8am")
+bus = &"SoundFx"
+
+[node name="AudioError" type="AudioStreamPlayer" parent="." unique_id=1942748281]
+stream = SubResource("AudioStreamRandomizer_3ygiu")
+bus = &"SoundFx"
+
+[node name="AudioOpen" type="AudioStreamPlayer" parent="." unique_id=1100412987]
+stream = ExtResource("11_v51ra")
+bus = &"SoundFx"
+
+[node name="ReturnButton" parent="." unique_id=145382495 instance=ExtResource("13_tfooe")]
+layout_mode = 1
+
+[connection signal="gui_input" from="LensRect" to="." method="_on_lens_rect_gui_input"]
+[connection signal="interacted" from="LensRect" to="." method="_on_lens_rect_interacted"]
+[connection signal="gui_input" from="CardRect" to="." method="_on_card_rect_gui_input"]
+[connection signal="interacted" from="CardRect" to="." method="_on_card_rect_interacted"]

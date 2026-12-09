@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://r7u0ovpcoegs"]
+
+[ext_resource type="AudioStream" uid="uid://biejtxfmp2r8o" path="res://assets/audio/sfx/Zoom.wav" id="1_dvj0v"]
+
+[resource]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("1_dvj0v")

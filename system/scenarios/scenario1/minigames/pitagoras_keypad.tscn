@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://bdo6mhk65x6s7"]
+
+[ext_resource type="Script" uid="uid://csop7qt7abamp" path="res://system/scenarios/scenario1/minigames/pitagoras_keypad.gd" id="1_xqkme"]
+[ext_resource type="Texture2D" uid="uid://dtwu5olk748b" path="res://assets/2d/level_1/background/zoom/keypad.png" id="2_vxtfs"]
+[ext_resource type="FontFile" uid="uid://c6qchcwntuu1g" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="3_58deh"]
+[ext_resource type="AudioStream" uid="uid://b2mx5kvvwepgs" path="res://assets/audio/sfx/keypad_1.wav" id="3_yiwr4"]
+[ext_resource type="AudioStream" uid="uid://bvpklma0qoy7a" path="res://assets/audio/sfx/keypad_2.wav" id="4_67gns"]
+[ext_resource type="AudioStream" uid="uid://duxikda5i44ah" path="res://assets/audio/sfx/keypad_3.wav" id="5_16m1g"]
+[ext_resource type="AudioStream" uid="uid://8mydrvh0h5gq" path="res://assets/audio/sfx/keypad_4.wav" id="6_3exnt"]
+[ext_resource type="AudioStream" uid="uid://bpv6aity5lqd1" path="res://assets/audio/sfx/keypad_right.wav" id="7_b7e1x"]
+[ext_resource type="AudioStream" uid="uid://clen2rovr7jfa" path="res://assets/audio/sfx/keypad_wrong.wav" id="8_spyr0"]
+[ext_resource type="AudioStream" uid="uid://cjcwxxigate84" path="res://assets/audio/sfx/pitagoras_head_fall.wav" id="9_p3x2d"]
+[ext_resource type="PackedScene" uid="uid://cxxe4ddy122m7" path="res://system/components/return_button.tscn" id="11_kj8a6"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_52634"]
+random_pitch = 1.0594631
+streams_count = 4
+stream_0/stream = ExtResource("3_yiwr4")
+stream_1/stream = ExtResource("4_67gns")
+stream_2/stream = ExtResource("5_16m1g")
+stream_3/stream = ExtResource("6_3exnt")
+
+[node name="PitagorasKeypad" type="Control" unique_id=1062203372]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xqkme")
+answer = "382"
+
+[node name="ZoomKeypad" type="Sprite2D" parent="." unique_id=425740496]
+position = Vector2(960, 540)
+texture = ExtResource("2_vxtfs")
+
+[node name="CurrentAnswerLabel" type="Label" parent="." unique_id=1875104738]
+self_modulate = Color(1, 1, 1, 0.75000006)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.23900001
+anchor_top = 0.32500002
+anchor_right = 0.505
+anchor_bottom = 0.44900003
+offset_left = 0.11999512
+offset_top = -3.0517578e-05
+offset_right = 0.4000244
+offset_bottom = 0.079956055
+theme_override_fonts/font = ExtResource("3_58deh")
+theme_override_font_sizes/font_size = 128
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonContainer" type="GridContainer" parent="." unique_id=48139246]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 507.0
+offset_right = 967.0
+offset_bottom = 1036.0
+columns = 3
+
+[node name="Button" type="Button" parent="ButtonContainer" unique_id=339277010]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+text = "1"
+flat = true
+
+[node name="Button2" type="Button" parent="ButtonContainer" unique_id=1825129627]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+text = "2"
+flat = true
+
+[node name="Button3" type="Button" parent="ButtonContainer" unique_id=44158403]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+text = "3"
+flat = true
+
+[node name="Button4" type="Button" parent="ButtonContainer" unique_id=736513311]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+text = "4"
+flat = true
+
+[node name="Button5" type="Button" parent="ButtonContainer" unique_id=794264696]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+text = "5"
+flat = true
+
+[node name="Button6" type="Button" parent="ButtonContainer" unique_id=1852360244]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+text = "6"
+flat = true
+
+[node name="Button7" type="Button" parent="ButtonContainer" unique_id=1520422205]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+text = "7"
+flat = true
+
+[node name="Button8" type="Button" parent="ButtonContainer" unique_id=1805256151]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+text = "8"
+flat = true
+
+[node name="Button9" type="Button" parent="ButtonContainer" unique_id=1682312574]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+text = "9"
+flat = true
+
+[node name="ButtonDelete" type="Button" parent="ButtonContainer" unique_id=1034864957]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+flat = true
+
+[node name="Button11" type="Button" parent="ButtonContainer" unique_id=2068926444]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+text = "0"
+flat = true
+
+[node name="ButtonConfirm" type="Button" parent="ButtonContainer" unique_id=1953341348]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0)
+flat = true
+
+[node name="AudioButton" type="AudioStreamPlayer" parent="." unique_id=696831755]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_52634")
+volume_db = -16.0
+bus = &"SoundFx"
+
+[node name="AudioRight" type="AudioStreamPlayer" parent="." unique_id=621788841]
+unique_name_in_owner = true
+stream = ExtResource("7_b7e1x")
+volume_db = -8.0
+bus = &"SoundFx"
+
+[node name="AudioWrong" type="AudioStreamPlayer" parent="." unique_id=1222085356]
+unique_name_in_owner = true
+stream = ExtResource("8_spyr0")
+volume_db = -8.0
+bus = &"SoundFx"
+
+[node name="AudioPitagorasHead" type="AudioStreamPlayer" parent="." unique_id=1599157508]
+unique_name_in_owner = true
+stream = ExtResource("9_p3x2d")
+volume_db = 4.0
+bus = &"SoundFx"
+
+[node name="ReturnButton" parent="." unique_id=145382495 instance=ExtResource("11_kj8a6")]
+layout_mode = 1
+
+[connection signal="button_down" from="ButtonContainer/ButtonDelete" to="." method="_button_delete"]
+[connection signal="button_down" from="ButtonContainer/ButtonConfirm" to="." method="_button_confirm"]

@@ -1,0 +1,16 @@
+key,en,ptbr
+START_BUTTON,Start,Jogar
+SETTINGS_BUTTON,Settings,Configurações
+QUIT_BUTTON,Quit,Sair
+GAME_TAB,Game,Jogo
+GRAPHICS_TAB,Graphics,Gráficos
+AUDIO_TAB,Audio,Áudio
+ACCESSIBILITY_TAB,Accessibility,Acessibilidade
+LANGUAGE_LABEL,Language,Idioma
+ENGLISH_MENU_BUTTON,English,Inglês
+PORTUGUESE_MENU_BUTTON,Portuguese,Português
+MASTER_LABEL,Master,Geral
+MUSIC_LABEL,Music,Música
+SOUND_LABEL,Sound,Sons
+MUTE_MUSIC_BUTTON,Mute Music,Silenciar Música
+MUTE_SOUND_BUTTON,Mute Sound,Silenciar Sons

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bi3jpbscov8a6"]
+
+[ext_resource type="Script" uid="uid://b6w4fnv6w76yo" path="res://system/menus/inventory.gd" id="1_36a6o"]
+[ext_resource type="Script" uid="uid://dni00w5x337ey" path="res://resources/items/item.gd" id="2_mfve6"]
+[ext_resource type="Script" uid="uid://cdkb8swi6cm1w" path="res://system/base_classes/animated_panel.gd" id="2_waxho"]
+[ext_resource type="Resource" uid="uid://defquvyd0f2nh" path="res://resources/items/projector_lens.tres" id="3_unfcg"]
+[ext_resource type="Texture2D" uid="uid://bxf4bd20hsqyl" path="res://assets/ui/expanded_inventory_bg.png" id="4_17ptg"]
+[ext_resource type="Texture2D" uid="uid://5hbm4nu0d3e4" path="res://assets/ui/inventory_button_bg.png" id="4_esktp"]
+[ext_resource type="Texture2D" uid="uid://d2dhwle2lvpr2" path="res://assets/ui/inventory_closed_icon.png" id="5_v0cqo"]
+[ext_resource type="Texture2D" uid="uid://dvrx8r2rjdv7b" path="res://assets/ui/inventory_open_icon.png" id="6_ipo8y"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_esktp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_v0cqo")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ipo8y")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ipo8y"]
+texture = ExtResource("4_17ptg")
+
+[node name="Inventory" type="Control" unique_id=261882554]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_36a6o")
+item_database = Array[ExtResource("2_mfve6")]([ExtResource("3_unfcg")])
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1573316009]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -432.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="ToggleButton" type="Button" parent="HBoxContainer" unique_id=1569253392]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_vertical = 0
+icon = ExtResource("4_esktp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HBoxContainer/ToggleButton" unique_id=294010135]
+position = Vector2(65, 69)
+sprite_frames = SubResource("SpriteFrames_esktp")
+animation = &"open"
+
+[node name="AnimatedPanel" type="Panel" parent="HBoxContainer" unique_id=1776974464]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ipo8y")
+script = ExtResource("2_waxho")
+metadata/_custom_type_script = "uid://cdkb8swi6cm1w"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/AnimatedPanel" unique_id=789011580]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/AnimatedPanel/ScrollContainer" unique_id=342707282]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

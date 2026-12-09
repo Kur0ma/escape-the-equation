@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://db32ibncjrlre"]
+
+[ext_resource type="Texture2D" uid="uid://e2jwbaaxpwj1" path="res://assets/ui/menu/mute_on.png" id="1_as13v"]
+[ext_resource type="Script" uid="uid://diey3gpke4u1y" path="res://system/menus/options_menu.gd" id="1_ohqpn"]
+[ext_resource type="Texture2D" uid="uid://c2fhp77pac13r" path="res://assets/ui/menu/menu_scroll.png" id="1_qo0gb"]
+[ext_resource type="Texture2D" uid="uid://d36e182te8s3a" path="res://assets/ui/menu/mute_off.png" id="2_4ah8a"]
+[ext_resource type="Script" uid="uid://rq2o07vtwy0c" path="res://system/base_classes/animated_button.gd" id="2_60mby"]
+[ext_resource type="Texture2D" uid="uid://b58dx40o4p6y3" path="res://assets/ui/menu/sound_bar.png" id="2_ahjcn"]
+[ext_resource type="Texture2D" uid="uid://bqbpkedngn577" path="res://assets/ui/menu/master_text.png" id="4_5ns00"]
+[ext_resource type="Texture2D" uid="uid://caotdd873ca7i" path="res://assets/ui/menu/music_text.png" id="4_di3pt"]
+[ext_resource type="Texture2D" uid="uid://be10bv2i6r0ig" path="res://assets/ui/menu/sound_text.png" id="6_jggw0"]
+[ext_resource type="Texture2D" uid="uid://fpd6s12k81oq" path="res://assets/ui/menu/mute_music_text.png" id="7_4ah8a"]
+[ext_resource type="Texture2D" uid="uid://drriconk1pe34" path="res://assets/ui/menu/mute_sound_text.png" id="8_c4hmi"]
+[ext_resource type="Texture2D" uid="uid://dmmw2vyoj4hvi" path="res://assets/ui/menu/close_text.png" id="12_cep10"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ahjcn"]
+load_path = "res://.godot/imported/sound_bar.png-74c25468d0164053c2a143d9ae5a4ca7.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_icwk3"]
+texture = SubResource("CompressedTexture2D_ahjcn")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0, 0.14117648, 0.23529412, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ahjcn"]
+texture = ExtResource("2_ahjcn")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="Theme" id="Theme_7vvb8"]
+default_base_scale = 4.0
+default_font_size = 32
+CheckButton/icons/checked = ExtResource("1_as13v")
+CheckButton/icons/checked_disabled = ExtResource("1_as13v")
+CheckButton/icons/checked_mirrored = ExtResource("1_as13v")
+CheckButton/icons/unchecked = ExtResource("2_4ah8a")
+CheckButton/icons/unchecked_disabled = ExtResource("2_4ah8a")
+CheckButton/icons/unchecked_mirrored = ExtResource("2_4ah8a")
+HSlider/icons/grabber = ExtResource("1_qo0gb")
+HSlider/icons/grabber_disabled = ExtResource("1_qo0gb")
+HSlider/icons/grabber_highlight = ExtResource("1_qo0gb")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_icwk3")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_icwk3")
+HSlider/styles/slider = SubResource("StyleBoxTexture_ahjcn")
+
+[node name="OptionsMenu" type="Control" unique_id=2049884104]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_7vvb8")
+script = ExtResource("1_ohqpn")
+
+[node name="MuteMusicButton" type="CheckButton" parent="." unique_id=111226128]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 0
+offset_left = 148.0
+offset_top = 139.99998
+offset_right = 795.6712
+offset_bottom = 290.0
+rotation = -0.06952415
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 48
+icon = ExtResource("7_4ah8a")
+alignment = 1
+icon_alignment = 1
+expand_icon = true
+
+[node name="MuteSoundButton" type="CheckButton" parent="." unique_id=1264597731]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 0
+offset_left = 1052.0001
+offset_top = 127.0
+offset_right = 1727.1196
+offset_bottom = 277.0
+rotation = -0.07169387
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 48
+icon = ExtResource("8_c4hmi")
+alignment = 1
+icon_alignment = 1
+expand_icon = true
+
+[node name="MasterLabel" type="TextureRect" parent="." unique_id=1365717878]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 0
+offset_left = 280.00003
+offset_top = 391.00006
+offset_right = 689.32556
+offset_bottom = 558.43823
+rotation = -0.07995379
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_5ns00")
+stretch_mode = 4
+
+[node name="MasterSlider" type="HSlider" parent="." unique_id=585351794]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 0
+offset_left = 715.0
+offset_top = 374.0
+offset_right = 1326.0
+offset_bottom = 524.0
+rotation = -0.0868672
+size_flags_horizontal = 3
+size_flags_vertical = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicLabel" type="TextureRect" parent="." unique_id=120991020]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 0
+offset_left = 339.00003
+offset_top = 629.0
+offset_right = 662.1863
+offset_bottom = 765.104
+rotation = -0.047785893
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_di3pt")
+stretch_mode = 4
+
+[node name="MusicSlider" type="HSlider" parent="." unique_id=870953957]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 0
+offset_left = 698.0
+offset_top = 610.0
+offset_right = 1309.0
+offset_bottom = 759.0
+rotation = -0.03591258
+size_flags_horizontal = 3
+size_flags_vertical = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SoundLabel" type="TextureRect" parent="." unique_id=333959291]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 0
+offset_left = 288.0
+offset_top = 855.0
+offset_right = 652.2339
+offset_bottom = 979.8833
+rotation = -0.0625772
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("6_jggw0")
+stretch_mode = 4
+
+[node name="SoundSlider" type="HSlider" parent="." unique_id=1040083054]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 0
+offset_left = 660.00006
+offset_top = 841.00006
+offset_right = 1271.0
+offset_bottom = 990.00006
+rotation = -0.06575363
+size_flags_horizontal = 3
+size_flags_vertical = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="CloseButton" type="Button" parent="." unique_id=1216405007]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 0
+offset_left = 1415.0
+offset_top = 840.0
+offset_right = 1836.0
+offset_bottom = 1026.0
+icon = ExtResource("12_cep10")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_60mby")
+metadata/_custom_type_script = "uid://rq2o07vtwy0c"
+
+[connection signal="toggled" from="MuteMusicButton" to="." method="_on_mute_music_button_toggled"]
+[connection signal="toggled" from="MuteSoundButton" to="." method="_on_mute_sound_button_toggled"]
+[connection signal="value_changed" from="MasterSlider" to="." method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="SoundSlider" to="." method="_on_sound_slider_value_changed"]
+[connection signal="button_up" from="CloseButton" to="." method="_on_close_button_button_up"]

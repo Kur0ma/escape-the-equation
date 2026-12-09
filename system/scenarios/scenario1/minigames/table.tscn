@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cbqt8kduuwbbu"]
+
+[ext_resource type="Texture2D" uid="uid://dje2lfjlprnv8" path="res://assets/2d/level_1/background/zoom/box_and_tablet.png" id="1_604yb"]
+[ext_resource type="Script" uid="uid://cvl1y4n7a3tl7" path="res://system/base_classes/zoom_rect.gd" id="2_6hvu4"]
+[ext_resource type="Script" uid="uid://cm6gapw7n8txg" path="res://system/scenarios/scenario1/minigames/table.gd" id="2_kv8w3"]
+[ext_resource type="Texture2D" uid="uid://cichlwen3wufj" path="res://assets/2d/level_1/background/zoom/box_open_and_tablet.png" id="2_o1p6q"]
+[ext_resource type="PackedScene" uid="uid://3ltp6vw3vmr" path="res://system/scenarios/scenario1/minigames/box_minigame.tscn" id="5_1e4p8"]
+[ext_resource type="Texture2D" uid="uid://dy2klr52fdux2" path="res://assets/2d/level_1/interactive_objects/blue_keycard.png" id="5_604yb"]
+[ext_resource type="Script" uid="uid://oqiy0117yoio" path="res://system/base_classes/interactable.gd" id="6_exdgn"]
+[ext_resource type="PackedScene" uid="uid://d00jtx6fug2t3" path="res://system/scenarios/scenario1/minigames/tablet_minigame.tscn" id="6_swu83"]
+[ext_resource type="PackedScene" uid="uid://cxxe4ddy122m7" path="res://system/components/return_button.tscn" id="9_kf7by"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6hvu4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_604yb")
+}],
+"loop": 0,
+"name": &"box_closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_o1p6q")
+}],
+"loop": 0,
+"name": &"box_open",
+"speed": 5.0
+}]
+
+[node name="Control" type="Control" unique_id=1751478237]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_kv8w3")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=739654054]
+unique_name_in_owner = true
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_6hvu4")
+animation = &"box_closed"
+autoplay = "box_closed"
+
+[node name="BoxRect" type="TextureButton" parent="AnimatedSprite" unique_id=1821099385]
+offset_left = 58.0
+offset_top = -210.0
+offset_right = 462.0
+offset_bottom = 305.0
+focus_mode = 0
+mouse_filter = 1
+stretch_mode = 0
+script = ExtResource("2_6hvu4")
+scene = ExtResource("5_1e4p8")
+metadata/_custom_type_script = "uid://cvl1y4n7a3tl7"
+
+[node name="KeycardRect" type="TextureButton" parent="AnimatedSprite" unique_id=1970712909]
+unique_name_in_owner = true
+visible = false
+offset_left = 509.0
+offset_top = -18.0
+offset_right = 646.0
+offset_bottom = 262.0
+focus_mode = 0
+script = ExtResource("6_exdgn")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatedSprite/KeycardRect" unique_id=914355946]
+position = Vector2(62, 152)
+texture = ExtResource("5_604yb")
+
+[node name="TabletRect" type="TextureButton" parent="AnimatedSprite" unique_id=1671784801]
+offset_left = -867.0
+offset_top = -93.0
+offset_right = -248.0
+offset_bottom = 389.0
+focus_mode = 0
+mouse_filter = 1
+stretch_mode = 0
+script = ExtResource("2_6hvu4")
+scene = ExtResource("6_swu83")
+metadata/_custom_type_script = "uid://cvl1y4n7a3tl7"
+metadata/_edit_use_anchors_ = true
+
+[node name="ReturnButton" parent="." unique_id=666468120 instance=ExtResource("9_kf7by")]
+layout_mode = 1
+
+[node name="TableZoomLayer" type="CanvasLayer" parent="." unique_id=2078535150]
+unique_name_in_owner = true
+layer = 3
+
+[connection signal="gui_input" from="AnimatedSprite/KeycardRect" to="AnimatedSprite" method="_on_keycard_rect_gui_input"]
+[connection signal="interacted" from="AnimatedSprite/KeycardRect" to="." method="_on_keycard_rect_interacted"]

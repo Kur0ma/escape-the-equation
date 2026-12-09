@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://d00jtx6fug2t3"]
+
+[ext_resource type="Script" uid="uid://cetlc1ke6tkqo" path="res://system/scenarios/scenario1/minigames/tablet_minigame.gd" id="1_qlfdx"]
+[ext_resource type="Texture2D" uid="uid://clyun3m82guth" path="res://assets/2d/level_1/background/zoom/tablet.png" id="2_be8e0"]
+[ext_resource type="Texture2D" uid="uid://dg534qi22guqn" path="res://assets/2d/level_1/background/zoom/tablet_opened.png" id="3_fp1br"]
+[ext_resource type="Shader" uid="uid://bktx4g06f5831" path="res://shaders/tablet_shader.gdshader" id="3_qlfdx"]
+[ext_resource type="PackedScene" uid="uid://cxxe4ddy122m7" path="res://system/components/return_button.tscn" id="4_fyol4"]
+[ext_resource type="FontFile" uid="uid://c6qchcwntuu1g" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="5_8pvjp"]
+[ext_resource type="Script" uid="uid://oqiy0117yoio" path="res://system/base_classes/interactable.gd" id="5_tp7v0"]
+[ext_resource type="Texture2D" uid="uid://b8x1y8molysb5" path="res://assets/2d/level_1/interactive_objects/yellow_keycard_tablet.png" id="6_8pvjp"]
+[ext_resource type="AudioStream" uid="uid://btscwcumbepaj" path="res://assets/audio/sfx/tablet_correct.wav" id="8_mauw5"]
+[ext_resource type="AudioStream" uid="uid://bkc16mf5pmx75" path="res://assets/audio/sfx/tablet_zoom.wav" id="9_fbbrk"]
+[ext_resource type="AudioStream" uid="uid://cq76d37kxugi5" path="res://assets/audio/sfx/tablet_open.mp3" id="10_xu638"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wu3c7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_be8e0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fp1br")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_be8e0"]
+shader = ExtResource("3_qlfdx")
+shader_parameter/rect_aspect = 1.32
+shader_parameter/zoom = 0.20000000298023
+shader_parameter/active_stage = 0
+shader_parameter/radius_n = 0.2
+shader_parameter/radius_z = 2.0
+shader_parameter/radius_q = 16.0
+shader_parameter/bg_color = Color(0.04, 0.09, 0.12, 1)
+shader_parameter/grid_color = Color(0, 0.8, 1, 0.08)
+shader_parameter/color_n = Color(0.2, 0.95, 0.55, 1)
+shader_parameter/color_z = Color(0.2, 0.75, 1, 1)
+shader_parameter/color_q = Color(0.85, 0.45, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ap7t3"]
+shader = ExtResource("3_qlfdx")
+shader_parameter/rect_aspect = 1.32
+shader_parameter/zoom = 0.20000000298023
+shader_parameter/active_stage = 0
+shader_parameter/radius_n = 0.36
+shader_parameter/radius_z = 0.68
+shader_parameter/radius_q = 1.02
+shader_parameter/bg_color = Color(0, 0, 0, 1)
+shader_parameter/grid_color = Color(0, 0.8, 1, 0.08)
+shader_parameter/color_n = Color(0, 0, 0, 1)
+shader_parameter/color_z = Color(0, 0, 0, 1)
+shader_parameter/color_q = Color(0.85, 0.45, 1, 1)
+
+[node name="TabletMinigame" type="Control" unique_id=1062203372]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_qlfdx")
+
+[node name="TabletSprite" type="AnimatedSprite2D" parent="." unique_id=1131353424]
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_wu3c7")
+
+[node name="CurrentAnswerLabel" type="Label" parent="." unique_id=1875104738]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.23900001
+anchor_top = 0.23300001
+anchor_right = 0.5
+anchor_bottom = 0.395
+offset_left = 0.11999512
+offset_top = 0.35998535
+offset_right = 4.0
+offset_bottom = 0.3999939
+theme_override_font_sizes/font_size = 128
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=666097876]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 59.0
+offset_right = 1538.0
+offset_bottom = 1025.0
+theme_override_constants/separation = 0
+
+[node name="TabletRect" type="ColorRect" parent="HBoxContainer" unique_id=1851623899]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_be8e0")
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BlackPanel" type="ColorRect" parent="HBoxContainer" unique_id=1322504441]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_ap7t3")
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+color = Color(0, 0, 0, 0.92156863)
+
+[node name="Scroll" type="ScrollContainer" parent="HBoxContainer/BlackPanel" unique_id=332129210]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+
+[node name="NumbersContainer" type="VBoxContainer" parent="HBoxContainer/BlackPanel/Scroll" unique_id=839404543]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SetLabel" type="Label" parent="." unique_id=911764944]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 505.0
+offset_top = 76.0
+offset_right = 1041.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("5_8pvjp")
+theme_override_font_sizes/font_size = 48
+text = "AAAAAAAAAAAAAAAAa"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardRect" type="TextureButton" parent="." unique_id=989546429]
+visible = false
+layout_mode = 0
+offset_left = 1581.0
+offset_top = 429.0
+offset_right = 1875.0
+offset_bottom = 711.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("5_tp7v0")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+
+[node name="Sprite2D" type="Sprite2D" parent="CardRect" unique_id=2048731627]
+position = Vector2(144, 138)
+rotation = -0.20395187
+scale = Vector2(3.302327, 3.3023267)
+texture = ExtResource("6_8pvjp")
+
+[node name="AudioCorrect" type="AudioStreamPlayer" parent="." unique_id=317971574]
+stream = ExtResource("8_mauw5")
+
+[node name="AudioZoom" type="AudioStreamPlayer" parent="." unique_id=150698150]
+stream = ExtResource("9_fbbrk")
+
+[node name="AudioOpenDisk" type="AudioStreamPlayer" parent="." unique_id=1479848852]
+stream = ExtResource("10_xu638")
+
+[node name="ReturnButton" parent="." unique_id=145382495 instance=ExtResource("4_fyol4")]
+layout_mode = 1
+
+[connection signal="interacted" from="CardRect" to="." method="_on_card_rect_interacted"]

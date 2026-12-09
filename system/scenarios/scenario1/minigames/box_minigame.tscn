@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://3ltp6vw3vmr"]
+
+[ext_resource type="Script" uid="uid://cl8ufttsb38ui" path="res://system/scenarios/scenario1/minigames/box_minigame.gd" id="1_7s6q6"]
+[ext_resource type="Texture2D" uid="uid://duw78hkdn2p3y" path="res://assets/2d/level_1/background/zoom/box_password.png" id="2_6pfsx"]
+[ext_resource type="Script" uid="uid://byigwxuaijpac" path="res://system/scenarios/scenario1/minigames/lock_puzzle.gd" id="3_7s6q6"]
+[ext_resource type="PackedScene" uid="uid://cxxe4ddy122m7" path="res://system/components/return_button.tscn" id="4_dyk4w"]
+[ext_resource type="AudioStream" uid="uid://y8chi15yedfy" path="res://assets/audio/sfx/box_click.mp3" id="5_aneat"]
+[ext_resource type="AudioStream" uid="uid://t1tvivuitfn6" path="res://assets/audio/sfx/box_open.mp3" id="6_bbjgo"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2y5p4"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("5_aneat")
+
+[node name="Box" type="Control" unique_id=1306034932]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7s6q6")
+
+[node name="BoxPassword" type="Sprite2D" parent="." unique_id=1695908658]
+position = Vector2(960, 540)
+texture = ExtResource("2_6pfsx")
+
+[node name="LockPuzzle" type="Control" parent="." unique_id=1678514067]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_7s6q6")
+scene = "res://scenes/levels/level_1/table.tscn"
+answer = Array[int]([0, 1, 0])
+starting_numbers = Array[int]([9, 9, 9])
+
+[node name="LockContainer" type="HBoxContainer" parent="LockPuzzle" unique_id=1940819895]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -535.0
+offset_top = -417.0
+offset_right = 535.0
+offset_bottom = 417.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=468218395]
+
+[node name="ReturnButton" parent="." unique_id=145382495 instance=ExtResource("4_dyk4w")]
+layout_mode = 1
+
+[node name="AudioBoxButton" type="AudioStreamPlayer" parent="." unique_id=383329474]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_2y5p4")
+bus = &"SoundFx"
+
+[node name="AudioBoxOpen" type="AudioStreamPlayer" parent="." unique_id=791610895]
+unique_name_in_owner = true
+stream = ExtResource("6_bbjgo")
+bus = &"SoundFx"
+
+[connection signal="unlocked" from="LockPuzzle" to="." method="_on_lock_puzzle_unlocked"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://sbyhhkx1a0vv"]
+
+[ext_resource type="Texture2D" uid="uid://di0x4nepmgtf5" path="res://assets/2d/level_1/background/item/green_keycard.png" id="1_4y3i2"]
+[ext_resource type="Script" uid="uid://dni00w5x337ey" path="res://resources/items/item.gd" id="2_fnh1b"]
+
+[resource]
+script = ExtResource("2_fnh1b")
+id = &"keycard_green"
+icon = ExtResource("1_4y3i2")
+item_name = "Green Keycard"
+metadata/_custom_type_script = "uid://dni00w5x337ey"

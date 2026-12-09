@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cxxe4ddy122m7"]
+
+[ext_resource type="Texture2D" uid="uid://xr8di4luwtmg" path="res://assets/ui/return_icon.png" id="1_qhu72"]
+[ext_resource type="Script" uid="uid://cldewt0n0r12k" path="res://system/components/return_button.gd" id="2_l7f4s"]
+
+[node name="ReturnButton" type="Control" unique_id=145382495]
+z_index = 20
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_l7f4s")
+
+[node name="ReturnButton" type="Button" parent="." unique_id=666468120]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.814
+anchor_top = 0.80100006
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.11999512
+offset_top = -0.080078125
+grow_horizontal = 0
+grow_vertical = 0
+icon = ExtResource("1_qhu72")
+flat = true
+icon_alignment = 1
+expand_icon = true

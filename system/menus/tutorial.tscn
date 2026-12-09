@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://s46xk8banmnb"]
+
+[ext_resource type="Script" uid="uid://cr62pw8uosiga" path="res://system/menus/tutorial.gd" id="1_d4w7u"]
+[ext_resource type="FontFile" uid="uid://c6qchcwntuu1g" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="1_v760b"]
+
+[node name="Tutorial" type="Control" unique_id=282150226]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_d4w7u")
+
+[node name="Label" type="Label" parent="." unique_id=382020349]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 173.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("1_v760b")
+theme_override_font_sizes/font_size = 96
+text = "SWIPE TO THE SIDES TO MOVE THE CAMERA"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bjx4p4sveod4f"]
+
+[ext_resource type="Script" uid="uid://cn7ddxug1inkv" path="res://system/scenarios/scenario1/minigames/pitagoras_projector.gd" id="1_ipkux"]
+[ext_resource type="Texture2D" uid="uid://c7gje7swyrxi4" path="res://assets/2d/level_1/background/zoom/capsule.png" id="1_r7oe1"]
+[ext_resource type="Texture2D" uid="uid://c02yk1ldmonyn" path="res://assets/2d/level_1/background/zoom/projector.png" id="2_r7oe1"]
+[ext_resource type="Script" uid="uid://oqiy0117yoio" path="res://system/base_classes/interactable.gd" id="4_wp5r0"]
+[ext_resource type="AudioStream" uid="uid://crrcndpl8g2u6" path="res://assets/audio/sfx/projector_lens.wav" id="6_3b6ck"]
+[ext_resource type="PackedScene" uid="uid://cxxe4ddy122m7" path="res://system/components/return_button.tscn" id="6_ja6xb"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2y5p4"]
+random_pitch = 1.0594631
+streams_count = 1
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wp5r0"]
+random_pitch = 1.0594631
+streams_count = 1
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3b6ck"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("6_3b6ck")
+
+[node name="PitagorasProjector" type="Control" unique_id=1685136763]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ipkux")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1928237943]
+position = Vector2(960, 540)
+texture = ExtResource("1_r7oe1")
+
+[node name="ProjectorLens" type="TextureRect" parent="." unique_id=670147902]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.307
+anchor_right = 0.754
+anchor_bottom = 0.99200004
+offset_left = 618.3296
+offset_top = 83.43997
+offset_right = -146.00964
+offset_bottom = -44.94995
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.0019685104
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 0
+texture = ExtResource("2_r7oe1")
+expand_mode = 1
+
+[node name="Interactable" type="TextureButton" parent="." unique_id=486692683 groups=["interactable"]]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.307
+anchor_right = 0.754
+anchor_bottom = 0.99200004
+offset_left = 618.2914
+offset_top = 83.54892
+offset_right = -35.342896
+offset_bottom = -6.186157
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.0019685104
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("4_wp5r0")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+
+[node name="AudioProjectorOn" type="AudioStreamPlayer" parent="." unique_id=478671464]
+stream = SubResource("AudioStreamRandomizer_2y5p4")
+
+[node name="AudioProjectorOff" type="AudioStreamPlayer" parent="." unique_id=1147236749]
+stream = SubResource("AudioStreamRandomizer_wp5r0")
+
+[node name="AudioProjectorLens" type="AudioStreamPlayer" parent="." unique_id=73670389]
+stream = SubResource("AudioStreamRandomizer_3b6ck")
+
+[node name="ReturnButton" parent="." unique_id=145382495 instance=ExtResource("6_ja6xb")]
+layout_mode = 1
+
+[connection signal="gui_input" from="ProjectorLens" to="." method="_on_projector_lens_gui_input"]
+[connection signal="gui_input" from="Interactable" to="." method="_on_projector_lens_gui_input"]
+[connection signal="interacted" from="Interactable" to="." method="_on_interactable_interacted"]

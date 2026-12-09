@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://bi6ce6qlktwna"]
+
+[ext_resource type="Script" uid="uid://vr8psl6a6mw6" path="res://system/scenarios/scenario1/minigames/door_management.gd" id="1_crf7e"]
+[ext_resource type="Texture2D" uid="uid://b2u1ruy501joq" path="res://assets/2d/level_1/background/zoom/door_manager_zoom_bg.png" id="2_l5r5x"]
+[ext_resource type="Texture2D" uid="uid://ddc2ly5nbo22n" path="res://assets/2d/level_1/background/zoom/door_manager_zoom.png" id="2_prb6l"]
+[ext_resource type="Shader" uid="uid://v771tabrr0c4" path="res://shaders/neon_sign.gdshader" id="4_p7262"]
+[ext_resource type="Texture2D" uid="uid://cdgjfmqk8c1en" path="res://assets/2d/level_1/background/zoom/manager_cover_open.png" id="4_xdqxh"]
+[ext_resource type="Texture2D" uid="uid://25i23ergch0a" path="res://assets/2d/level_1/background/zoom/manager_cover_closed.png" id="5_prb6l"]
+[ext_resource type="Script" uid="uid://oqiy0117yoio" path="res://system/base_classes/interactable.gd" id="6_adarn"]
+[ext_resource type="Shader" uid="uid://cbfor756etkha" path="res://shaders/electric_arc.gdshader" id="8_crf7e"]
+[ext_resource type="AudioStream" uid="uid://jaawhht5mruk" path="res://assets/audio/sfx/electric_zap.mp3" id="9_1eaaq"]
+[ext_resource type="AudioStream" uid="uid://cghdw2beq2678" path="res://assets/audio/sfx/energy_charge.mp3" id="10_l5r5x"]
+[ext_resource type="PackedScene" uid="uid://cxxe4ddy122m7" path="res://system/components/return_button.tscn" id="11_4kqx0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_prb6l"]
+shader = ExtResource("4_p7262")
+shader_parameter/neon_color = Color(0, 0.7233747, 0, 1)
+shader_parameter/core_color = Color(0, 1, 0.11774104, 1)
+shader_parameter/off_color = Color(0.15170373, 0.15170373, 0.17923622, 0)
+shader_parameter/base_brightness = 0.65
+shader_parameter/surge_peak = 2.5
+shader_parameter/core_intensity = 0.846000040185
+shader_parameter/activation = 0.0
+shader_parameter/vertical = true
+shader_parameter/edge_softness = 0.25
+shader_parameter/hum_speed = 50.0
+shader_parameter/hum_strength = 0.45
+shader_parameter/plasma_flow_speed = 4.0
+shader_parameter/plasma_wave_density = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p7262"]
+shader = ExtResource("4_p7262")
+shader_parameter/neon_color = Color(0, 0.3623615, 0.8823829, 1)
+shader_parameter/core_color = Color(0, 1, 0.90982777, 1)
+shader_parameter/off_color = Color(0.15170373, 0.15170373, 0.17923622, 0)
+shader_parameter/base_brightness = 0.65
+shader_parameter/surge_peak = 2.5
+shader_parameter/core_intensity = 0.4330000205675
+shader_parameter/activation = 0.0
+shader_parameter/vertical = true
+shader_parameter/edge_softness = 0.25
+shader_parameter/hum_speed = 50.0
+shader_parameter/hum_strength = 0.45
+shader_parameter/plasma_flow_speed = 4.0
+shader_parameter/plasma_wave_density = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crf7e"]
+shader = ExtResource("4_p7262")
+shader_parameter/neon_color = Color(0.7917869, 0.7953644, 0, 1)
+shader_parameter/core_color = Color(1, 1, 0.7815339, 1)
+shader_parameter/off_color = Color(0.15170373, 0.15170373, 0.17923622, 0)
+shader_parameter/base_brightness = 0.65
+shader_parameter/surge_peak = 2.5
+shader_parameter/core_intensity = 0.800000038
+shader_parameter/activation = 0.0
+shader_parameter/vertical = true
+shader_parameter/edge_softness = 0.25
+shader_parameter/hum_speed = 50.0
+shader_parameter/hum_strength = 0.45
+shader_parameter/plasma_flow_speed = 4.0
+shader_parameter/plasma_wave_density = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ey38e"]
+shader = ExtResource("8_crf7e")
+shader_parameter/arc_color = Color(1, 1, 0, 1)
+shader_parameter/intensity = 5.0
+shader_parameter/fps = 24.0
+shader_parameter/aspect = 2.4
+shader_parameter/amplitude = 0.22
+shader_parameter/strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1eaaq"]
+shader = ExtResource("8_crf7e")
+shader_parameter/arc_color = Color(0, 1, 0, 1)
+shader_parameter/intensity = 5.0
+shader_parameter/fps = 24.0
+shader_parameter/aspect = 2.4
+shader_parameter/amplitude = 0.22
+shader_parameter/strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l5r5x"]
+shader = ExtResource("8_crf7e")
+shader_parameter/arc_color = Color(0, 0.7585879, 1, 1)
+shader_parameter/intensity = 5.0
+shader_parameter/fps = 24.0
+shader_parameter/aspect = 2.4
+shader_parameter/amplitude = 0.22
+shader_parameter/strength = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2y5p4"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("9_1eaaq")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1eaaq"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("10_l5r5x")
+
+[node name="DoorManagement" type="Control" unique_id=1496540027]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_crf7e")
+
+[node name="BackgroundWallDefault" type="Sprite2D" parent="." unique_id=170904109]
+position = Vector2(960, 540)
+texture = ExtResource("2_l5r5x")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1380301513]
+position = Vector2(960, 540)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_prb6l")
+
+[node name="InteractableBlue" type="TextureButton" parent="." unique_id=386070083 groups=["interactable"]]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 667.0
+offset_top = 174.0
+offset_right = 1248.0
+offset_bottom = 378.0
+texture_normal = ExtResource("4_xdqxh")
+texture_disabled = ExtResource("5_prb6l")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("6_adarn")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+
+[node name="InteractableGreen" type="TextureButton" parent="." unique_id=988735775 groups=["interactable"]]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 667.0
+offset_top = 427.0
+offset_right = 1248.0
+offset_bottom = 631.0
+texture_normal = ExtResource("4_xdqxh")
+texture_disabled = ExtResource("5_prb6l")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("6_adarn")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+
+[node name="InteractableYellow" type="TextureButton" parent="." unique_id=1956038433 groups=["interactable"]]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 667.0
+offset_top = 716.0
+offset_right = 1248.0
+offset_bottom = 920.0
+texture_normal = ExtResource("4_xdqxh")
+texture_disabled = ExtResource("5_prb6l")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("6_adarn")
+metadata/_custom_type_script = "uid://oqiy0117yoio"
+
+[node name="GreenLight" type="ColorRect" parent="." unique_id=1731170943]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_prb6l")
+layout_mode = 0
+offset_left = 682.0
+offset_top = 432.99994
+offset_right = 751.6471
+offset_bottom = 496.99997
+scale = Vector2(0.5312497, 3.15625)
+
+[node name="GreenLight2" type="ColorRect" parent="." unique_id=1309096098]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_prb6l")
+layout_mode = 0
+offset_left = 1193.0
+offset_top = 428.0
+offset_right = 1262.6471
+offset_bottom = 492.00003
+scale = Vector2(0.5312497, 3.15625)
+
+[node name="BlueLight" type="ColorRect" parent="." unique_id=1186893612]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_p7262")
+layout_mode = 0
+offset_left = 682.0
+offset_top = 172.99991
+offset_right = 751.6471
+offset_bottom = 236.99994
+scale = Vector2(0.5312497, 3.15625)
+
+[node name="BlueLight2" type="ColorRect" parent="." unique_id=647054342]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_p7262")
+layout_mode = 0
+offset_left = 1193.0
+offset_top = 167.99997
+offset_right = 1262.6471
+offset_bottom = 232.0
+scale = Vector2(0.5312497, 3.15625)
+
+[node name="YellowLight" type="ColorRect" parent="." unique_id=1436160652]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_crf7e")
+layout_mode = 0
+offset_left = 685.0
+offset_top = 723.0
+offset_right = 754.6471
+offset_bottom = 787.0
+scale = Vector2(0.5312497, 3.15625)
+
+[node name="YellowLight2" type="ColorRect" parent="." unique_id=1771838228]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_crf7e")
+layout_mode = 0
+offset_left = 1196.0
+offset_top = 718.0
+offset_right = 1265.6471
+offset_bottom = 782.0
+scale = Vector2(0.5312497, 3.15625)
+
+[node name="YellowElectric" type="ColorRect" parent="." unique_id=1577204391]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_ey38e")
+layout_mode = 0
+offset_left = 706.2
+offset_top = 726.0
+offset_right = 1196.0
+offset_bottom = 918.0
+
+[node name="GreenElectric" type="ColorRect" parent="." unique_id=1479539302]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_1eaaq")
+layout_mode = 0
+offset_left = 706.2
+offset_top = 419.0
+offset_right = 1197.0
+offset_bottom = 627.0
+
+[node name="BlueElectric" type="ColorRect" parent="." unique_id=16278205]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_l5r5x")
+layout_mode = 0
+offset_left = 708.0
+offset_top = 175.0
+offset_right = 1199.8
+offset_bottom = 375.0
+
+[node name="AudioElectricZap" type="AudioStreamPlayer" parent="." unique_id=1453926312]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_2y5p4")
+
+[node name="EnergyCharge" type="AudioStreamPlayer" parent="." unique_id=1111438887]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_1eaaq")
+volume_db = 4.0
+
+[node name="ReturnButton" parent="." unique_id=145382495 instance=ExtResource("11_4kqx0")]
+layout_mode = 1
+
+[connection signal="interacted" from="InteractableBlue" to="." method="_on_interactable_blue_interacted"]
+[connection signal="interacted" from="InteractableGreen" to="." method="_on_interactable_green_interacted"]
+[connection signal="interacted" from="InteractableYellow" to="." method="_on_interactable_yellow_interacted"]

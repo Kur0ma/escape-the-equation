@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://nfncxttvcou3"]
+
+[ext_resource type="Script" uid="uid://chpix8dccu7y2" path="res://singletons/chalk_fx.gd" id="1_nwlk4"]
+[ext_resource type="AudioStream" uid="uid://bql1747y526mj" path="res://assets/audio/sfx/chalk_write.mp3" id="2_54rhk"]
+[ext_resource type="Texture2D" uid="uid://dc6w88av0youh" path="res://assets/ui/menu/eraser.png" id="2_m7ubr"]
+[ext_resource type="AudioStream" uid="uid://b5h2uglwgcnov" path="res://assets/audio/sfx/chalk_erase.mp3" id="3_0da57"]
+[ext_resource type="Texture2D" uid="uid://n8dkniwlq1d6" path="res://assets/ui/menu/chalk.png" id="3_23osh"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_54rhk"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("2_54rhk")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4shhs"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("3_0da57")
+
+[node name="ChalkFx" type="CanvasLayer" unique_id=533304670]
+script = ExtResource("1_nwlk4")
+
+[node name="Eraser" type="Sprite2D" parent="." unique_id=276010498]
+scale = Vector2(1.6574585, 1.6574583)
+texture = ExtResource("2_m7ubr")
+
+[node name="Chalk" type="Sprite2D" parent="." unique_id=2076573612]
+texture = ExtResource("3_23osh")
+offset = Vector2(64, -64)
+
+[node name="AudioChalk" type="AudioStreamPlayer" parent="." unique_id=24050286]
+stream = SubResource("AudioStreamRandomizer_54rhk")
+volume_db = -4.0
+pitch_scale = 1.6
+bus = &"SoundFx"
+
+[node name="AudioEraser" type="AudioStreamPlayer" parent="." unique_id=1766841316]
+stream = SubResource("AudioStreamRandomizer_4shhs")
+volume_db = 8.0
+pitch_scale = 1.4
+bus = &"SoundFx"
