@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dg534qi22guqn" path="res://assets/2d/level_1/background/zoom/tablet_opened.png" id="3_fp1br"]
 [ext_resource type="Shader" uid="uid://bktx4g06f5831" path="res://shaders/tablet_shader.gdshader" id="3_qlfdx"]
 [ext_resource type="PackedScene" uid="uid://cxxe4ddy122m7" path="res://system/components/return_button.tscn" id="4_fyol4"]
-[ext_resource type="FontFile" uid="uid://c6qchcwntuu1g" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="5_8pvjp"]
+[ext_resource type="FontFile" uid="uid://djhw054r700j6" path="res://assets/fonts/Noto_Sans_Math/NotoSansMath-Regular.ttf" id="5_fyol4"]
 [ext_resource type="Script" uid="uid://oqiy0117yoio" path="res://system/base_classes/interactable.gd" id="5_tp7v0"]
 [ext_resource type="Texture2D" uid="uid://b8x1y8molysb5" path="res://assets/2d/level_1/interactive_objects/yellow_keycard_tablet.png" id="6_8pvjp"]
 [ext_resource type="AudioStream" uid="uid://btscwcumbepaj" path="res://assets/audio/sfx/tablet_correct.wav" id="8_mauw5"]
@@ -133,9 +133,9 @@ offset_left = 505.0
 offset_top = 76.0
 offset_right = 1041.0
 offset_bottom = 143.0
-theme_override_fonts/font = ExtResource("5_8pvjp")
+theme_override_fonts/font = ExtResource("5_fyol4")
 theme_override_font_sizes/font_size = 48
-text = "AAAAAAAAAAAAAAAAa"
+text = "\"Rationals (ℚ)\""
 horizontal_alignment = 1
 vertical_alignment = 1
 
